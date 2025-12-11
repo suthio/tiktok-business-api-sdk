@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strings"
 
 	tiktok "github.com/suthio/tiktok-business-api-sdk/go_sdk"
 )
@@ -64,6 +65,36 @@ type AccessTokenResponse struct {
 	Scope                 string   `json:"scope,omitempty"`
 }
 
+// accessTokenResponseRaw is used for parsing TikTok API response where scope can be either string or array
+type accessTokenResponseRaw struct {
+	AccessToken           string          `json:"access_token"`
+	AdvertiserIDs         []string        `json:"advertiser_ids,omitempty"`
+	AdvertiserID          string          `json:"advertiser_id,omitempty"`
+	RefreshToken          string          `json:"refresh_token"`
+	ExpiresIn             int64           `json:"expires_in"`
+	RefreshTokenExpiresIn int64           `json:"refresh_token_expires_in"`
+	TokenType             string          `json:"token_type,omitempty"`
+	Scope                 json.RawMessage `json:"scope,omitempty"`
+}
+
+// parseScope parses scope from raw JSON which can be either string or array
+func parseScope(raw json.RawMessage) string {
+	if len(raw) == 0 {
+		return ""
+	}
+	// Try to parse as string first
+	var scopeStr string
+	if err := json.Unmarshal(raw, &scopeStr); err == nil {
+		return scopeStr
+	}
+	// Try to parse as array
+	var scopeArr []string
+	if err := json.Unmarshal(raw, &scopeArr); err == nil {
+		return strings.Join(scopeArr, ",")
+	}
+	return ""
+}
+
 // GetAccessToken gets access_token and refresh_token by auth_code.
 // The creator access token is valid for 24 hours and the refresh token is valid for one year.
 // Within one year you will need to refresh the access token with the refresh token on a daily basis.
@@ -118,13 +149,25 @@ func (a *API) GetAccessToken(ctx context.Context, req *AccessTokenRequest) (*Acc
 		return nil, errResp
 	}
 
-	// Unmarshal data
-	var tokenResp AccessTokenResponse
-	if err := json.Unmarshal(apiResp.Data, &tokenResp); err != nil {
+	// Unmarshal data using raw struct to handle scope as either string or array
+	var rawResp accessTokenResponseRaw
+	if err := json.Unmarshal(apiResp.Data, &rawResp); err != nil {
 		return nil, fmt.Errorf("failed to unmarshal access token response: %w", err)
 	}
 
-	return &tokenResp, nil
+	// Convert to public response type
+	tokenResp := &AccessTokenResponse{
+		AccessToken:           rawResp.AccessToken,
+		AdvertiserIDs:         rawResp.AdvertiserIDs,
+		AdvertiserID:          rawResp.AdvertiserID,
+		RefreshToken:          rawResp.RefreshToken,
+		ExpiresIn:             rawResp.ExpiresIn,
+		RefreshTokenExpiresIn: rawResp.RefreshTokenExpiresIn,
+		TokenType:             rawResp.TokenType,
+		Scope:                 parseScope(rawResp.Scope),
+	}
+
+	return tokenResp, nil
 }
 
 // AdvertiserInfo represents advertiser information in the OAuth response
