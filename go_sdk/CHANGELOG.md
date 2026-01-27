@@ -1,5 +1,7 @@
 # Changelog
 
+## [v0.0.2](https://github.com/suthio/tiktok-business-api-sdk/compare/go_sdk/v0.0.1...go_sdk/v0.0.2) - 2026-01-27
+
 ## [v0.0.1](https://github.com/suthio/tiktok-business-api-sdk/commits/go_sdk/v0.0.1) - 2026-01-27
 - feat: Add Go SDK implementation for TikTok Business API by @suthio in https://github.com/suthio/tiktok-business-api-sdk/pull/1
 - feat: add Creative API, OAuth2 Refresh Token, and Research Adlib API by @suthio in https://github.com/suthio/tiktok-business-api-sdk/pull/2
