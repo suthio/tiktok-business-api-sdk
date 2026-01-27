@@ -196,8 +196,8 @@ func TestGetCampaigns_WithAllFilters(t *testing.T) {
 		assert.NotNil(t, filtering.ObjectiveType)
 		assert.NotNil(t, filtering.PrimaryStatus)
 		assert.NotNil(t, filtering.SecondaryStatus)
-		assert.NotNil(t, filtering.CreateTimeMin)
-		assert.NotNil(t, filtering.CreateTimeMax)
+		assert.NotNil(t, filtering.CreationFilterStartTime)
+		assert.NotNil(t, filtering.CreationFilterEndTime)
 
 		campaignData := GetCampaignResponse{
 			List:     []CampaignStatus{},
@@ -220,19 +220,19 @@ func TestGetCampaigns_WithAllFilters(t *testing.T) {
 	objectiveType := "CONVERSIONS"
 	primaryStatus := "ACTIVE"
 	secondaryStatus := "CAMPAIGN_STATUS_DELIVERY_OK"
-	createTimeMin := "2024-01-01 00:00:00"
-	createTimeMax := "2024-12-31 23:59:59"
+	creationFilterStartTime := "2024-01-01 00:00:00"
+	creationFilterEndTime := "2024-12-31 23:59:59"
 
 	result, err := api.GetCampaigns(context.Background(), &GetCampaignRequest{
 		AdvertiserID: "123456789",
 		Filtering: &Filtering{
-			CampaignIDs:     []string{"campaign-001", "campaign-002"},
-			CampaignName:    &campaignName,
-			ObjectiveType:   &objectiveType,
-			PrimaryStatus:   &primaryStatus,
-			SecondaryStatus: &secondaryStatus,
-			CreateTimeMin:   &createTimeMin,
-			CreateTimeMax:   &createTimeMax,
+			CampaignIDs:             []string{"campaign-001", "campaign-002"},
+			CampaignName:            &campaignName,
+			ObjectiveType:           &objectiveType,
+			PrimaryStatus:           &primaryStatus,
+			SecondaryStatus:         &secondaryStatus,
+			CreationFilterStartTime: &creationFilterStartTime,
+			CreationFilterEndTime:   &creationFilterEndTime,
 		},
 	})
 

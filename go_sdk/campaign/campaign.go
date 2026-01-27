@@ -49,13 +49,22 @@ type GetCampaignRequest struct {
 
 // Filtering represents filtering options
 type Filtering struct {
-	CampaignIDs     []string `json:"campaign_ids,omitempty"`
-	CampaignName    *string  `json:"campaign_name,omitempty"`
-	ObjectiveType   *string  `json:"objective_type,omitempty"`
-	PrimaryStatus   *string  `json:"primary_status,omitempty"`
-	SecondaryStatus *string  `json:"secondary_status,omitempty"`
-	CreateTimeMin   *string  `json:"create_time_min,omitempty"`
-	CreateTimeMax   *string  `json:"create_time_max,omitempty"`
+	BuyingTypes                []string `json:"buying_types,omitempty"`
+	CampaignIDs                []string `json:"campaign_ids,omitempty"`
+	CampaignName               *string  `json:"campaign_name,omitempty"`
+	CampaignProductSource      *string  `json:"campaign_product_source,omitempty"`
+	CampaignSystemOrigins      []string `json:"campaign_system_origins,omitempty"`
+	CampaignType               *string  `json:"campaign_type,omitempty"`
+	CreationFilterEndTime      *string  `json:"creation_filter_end_time,omitempty"`
+	CreationFilterStartTime    *string  `json:"creation_filter_start_time,omitempty"`
+	CreativeCampaignType       []string `json:"creative_campaign_type,omitempty"`
+	IsSmartPerformanceCampaign *bool    `json:"is_smart_performance_campaign,omitempty"`
+	ObjectiveType              *string  `json:"objective_type,omitempty"`
+	OptimizationGoal           *string  `json:"optimization_goal,omitempty"`
+	PrimaryStatus              *string  `json:"primary_status,omitempty"`
+	SalesDestination           *string  `json:"sales_destination,omitempty"`
+	SecondaryStatus            *string  `json:"secondary_status,omitempty"`
+	SplitTestEnabled           *bool    `json:"split_test_enabled,omitempty"`
 }
 
 // GetCampaigns gets campaign information

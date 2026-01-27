@@ -85,13 +85,12 @@ func (a *API) GetVideoInfo(ctx context.Context, req *GetVideoInfoRequest) (*GetV
 
 // VideoSearchFiltering represents filtering options for video search
 type VideoSearchFiltering struct {
-	VideoIDs      []string `json:"video_ids,omitempty"`
-	Width         *int64   `json:"width,omitempty"`
-	Height        *int64   `json:"height,omitempty"`
-	Ratio         []string `json:"ratio,omitempty"`
-	VideoTags     []string `json:"video_tags,omitempty"`
-	CreateTimeMin *string  `json:"create_time_min,omitempty"`
-	CreateTimeMax *string  `json:"create_time_max,omitempty"`
+	VideoIDs    []string `json:"video_ids,omitempty"`
+	MaterialIDs []string `json:"material_ids,omitempty"`
+	Width       *int64   `json:"width,omitempty"`
+	Height      *int64   `json:"height,omitempty"`
+	Ratio       []string `json:"ratio,omitempty"`
+	Displayable *bool    `json:"displayable,omitempty"`
 }
 
 // SearchVideosRequest represents the request to search videos

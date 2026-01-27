@@ -62,14 +62,22 @@ type GetAdGroupRequest struct {
 
 // Filtering represents filtering options for ad groups
 type Filtering struct {
-	AdgroupIDs      []string `json:"adgroup_ids,omitempty"`
-	CampaignIDs     []string `json:"campaign_ids,omitempty"`
-	PrimaryStatus   *string  `json:"primary_status,omitempty"`
-	SecondaryStatus *string  `json:"secondary_status,omitempty"`
-	ObjectiveType   *string  `json:"objective_type,omitempty"`
-	BillingEvent    *string  `json:"billing_event,omitempty"`
-	CreateTimeMin   *string  `json:"create_time_min,omitempty"`
-	CreateTimeMax   *string  `json:"create_time_max,omitempty"`
+	AdgroupIDs              []string `json:"adgroup_ids,omitempty"`
+	AdgroupName             *string  `json:"adgroup_name,omitempty"`
+	BidStrategy             *string  `json:"bid_strategy,omitempty"`
+	BillingEvents           []string `json:"billing_events,omitempty"`
+	BuyingTypes             []string `json:"buying_types,omitempty"`
+	CampaignIDs             []string `json:"campaign_ids,omitempty"`
+	CampaignSystemOrigins   []string `json:"campaign_system_origins,omitempty"`
+	CreationFilterEndTime   *string  `json:"creation_filter_end_time,omitempty"`
+	CreationFilterStartTime *string  `json:"creation_filter_start_time,omitempty"`
+	CreativeMaterialMode    *string  `json:"creative_material_mode,omitempty"`
+	ObjectiveType           *string  `json:"objective_type,omitempty"`
+	OptimizationGoal        *string  `json:"optimization_goal,omitempty"`
+	PrimaryStatus           *string  `json:"primary_status,omitempty"`
+	PromotionType           *string  `json:"promotion_type,omitempty"`
+	SecondaryStatus         *string  `json:"secondary_status,omitempty"`
+	SplitTestEnabled        *bool    `json:"split_test_enabled,omitempty"`
 }
 
 // GetAdGroups gets ad group information
