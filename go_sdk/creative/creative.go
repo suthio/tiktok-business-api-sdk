@@ -64,15 +64,15 @@ type GetCreativesRequest struct {
 
 // Filtering represents filtering options for creatives
 type Filtering struct {
-	CreativeIDs     []string `json:"creative_ids,omitempty"`
-	AdIDs           []string `json:"ad_ids,omitempty"`
-	AdgroupIDs      []string `json:"adgroup_ids,omitempty"`
-	CampaignIDs     []string `json:"campaign_ids,omitempty"`
-	CreativeType    *string  `json:"creative_type,omitempty"`
-	ObjectiveType   *string  `json:"objective_type,omitempty"`
-	OperationStatus *string  `json:"operation_status,omitempty"`
-	CreateTimeMin   *string  `json:"create_time_min,omitempty"`
-	CreateTimeMax   *string  `json:"create_time_max,omitempty"`
+	CreativeIDs           []string `json:"creative_ids,omitempty"`
+	AdIDs                 []string `json:"ad_ids,omitempty"`
+	AdgroupIDs            []string `json:"adgroup_ids,omitempty"`
+	CampaignIDs           []string `json:"campaign_ids,omitempty"`
+	CreativeType          *string  `json:"creative_type,omitempty"`
+	ObjectiveType         *string  `json:"objective_type,omitempty"`
+	OperationStatus       *string  `json:"operation_status,omitempty"`
+	CreativePortfolioIDs  []string `json:"creative_portfolio_ids,omitempty"`
+	CreativePortfolioType []string `json:"creative_portfolio_types,omitempty"`
 }
 
 // GetCreatives gets creative information

@@ -253,9 +253,9 @@ func TestGetAdGroups_WithAllFilters(t *testing.T) {
 		assert.NotNil(t, filtering.PrimaryStatus)
 		assert.NotNil(t, filtering.SecondaryStatus)
 		assert.NotNil(t, filtering.ObjectiveType)
-		assert.NotNil(t, filtering.BillingEvent)
-		assert.NotNil(t, filtering.CreateTimeMin)
-		assert.NotNil(t, filtering.CreateTimeMax)
+		assert.Len(t, filtering.BillingEvents, 1)
+		assert.NotNil(t, filtering.CreationFilterStartTime)
+		assert.NotNil(t, filtering.CreationFilterEndTime)
 
 		adgroupData := GetAdGroupResponse{
 			List:     []AdGroupInfo{},
@@ -277,21 +277,20 @@ func TestGetAdGroups_WithAllFilters(t *testing.T) {
 	primaryStatus := "ACTIVE"
 	secondaryStatus := "ADGROUP_STATUS_DELIVERY_OK"
 	objectiveType := "CONVERSIONS"
-	billingEvent := "CPC"
-	createTimeMin := "2024-01-01 00:00:00"
-	createTimeMax := "2024-12-31 23:59:59"
+	creationFilterStartTime := "2024-01-01 00:00:00"
+	creationFilterEndTime := "2024-12-31 23:59:59"
 
 	result, err := api.GetAdGroups(context.Background(), &GetAdGroupRequest{
 		AdvertiserID: "123456789",
 		Filtering: &Filtering{
-			AdgroupIDs:      []string{"adgroup-001", "adgroup-002"},
-			CampaignIDs:     []string{"campaign-001"},
-			PrimaryStatus:   &primaryStatus,
-			SecondaryStatus: &secondaryStatus,
-			ObjectiveType:   &objectiveType,
-			BillingEvent:    &billingEvent,
-			CreateTimeMin:   &createTimeMin,
-			CreateTimeMax:   &createTimeMax,
+			AdgroupIDs:              []string{"adgroup-001", "adgroup-002"},
+			CampaignIDs:             []string{"campaign-001"},
+			PrimaryStatus:           &primaryStatus,
+			SecondaryStatus:         &secondaryStatus,
+			ObjectiveType:           &objectiveType,
+			BillingEvents:           []string{"CPC"},
+			CreationFilterStartTime: &creationFilterStartTime,
+			CreationFilterEndTime:   &creationFilterEndTime,
 		},
 	})
 
